@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You ❤️</title>
+    <style>
+        /* 1. Styling the Page (The Romantic Atmosphere) */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffdde1; /* Fallback */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 2. The "Pop-up" Card */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            transition: transform 0.3s ease;
+            border: 2px solid #ff4d6d;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* 3. The Buttons */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background-color: #d63353;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #f0f0f0;
+            color: #555;
+        }
+
+        .btn-no:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 4. The "Wrong Answer" Overlay */
+        #error-msg {
+            display: none; /* Hidden by default */
+            color: #d63353;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 16px;
+            animation: shake 0.5s;
+        }
+
+        /* Shake animation for wrong answer */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        /* Celebration Confetti (Simple CSS) */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: fall linear forwards;
+            font-size: 20px;
+            z-index: -1;
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <h1 id="questionText">Loading...</h1>
+        
+        <div class="btn-container" id="btnContainer">
+            <button class="btn-yes" onclick="handleYes()">Yes</button>
+            <button class="btn-no" onclick="handleNo()">No</button>
+        </div>
+
+        <p id="error-msg">It's okay to be wrong. 😉 Go ahead, try again 🥹</p>
+    </div>
+
+    <script>
+        // --- DATA ---
+        // These are the steps you requested
+        const steps = [
+            {
+                question: "Do you know what tomorrow's date is?"
+            },
+            {
+                question: "Do you know how special you are to me?"
+            },
+            {
+                question: "Will you be my Valentine? 🌹"
+            }
+        ];
+
+        let currentStep = 0;
+        const questionEl = document.getElementById("questionText");
+        const errorEl = document.getElementById("error-msg");
+        const btnContainer = document.getElementById("btnContainer");
+        const card = document.getElementById("mainCard");
+
+        // Initialize first question
+        updateQuestion();
+
+        // --- FUNCTIONS ---
+
+        function updateQuestion() {
+            // Set the text to the current step's question
+            questionEl.innerText = steps[currentStep].question;
+            // Hide error message if it was showing
+            errorEl.style.display = "none";
+        }
+
+        function handleYes() {
+            // 1. Move to the next step
+            currentStep++;
+
+            // 2. Check if we have more questions
+            if (currentStep < steps.length) {
+                updateQuestion();
+            } else {
+                // 3. SUCCESS! She said yes to the final question
+                showSuccess();
+            }
+        }
+
+        function handleNo() {
+            // Show the error message
+            errorEl.style.display = "block";
+            // Shake the card slightly for effect
+            card.style.animation = "none";
+            card.offsetHeight; /* trigger reflow */
+            card.style.animation = "shake 0.4s";
+        }
+
+        function showSuccess() {
+            // Change the text
+            questionEl.innerText = "🥹 Dear queen of my heart, I thank you! I love you! ❤️ See you tomorrow!";
+            // Hide the buttons
+            btnContainer.style.display = "none";
+            // Hide error
+            errorEl.style.display = "none";
+            
+            // Trigger confetti effect
+            createHearts();
+        }
+
+        // Optional: Make it rain hearts
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
